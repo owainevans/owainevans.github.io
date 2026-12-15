@@ -6,9 +6,17 @@
     box-sizing: border-box !important;
   }
 
-  /* Increase base font size for mobile readability */
+  /* Stop iOS from enlarging text when the phone is rotated */
+  html {
+    -webkit-text-size-adjust: 100% !important;
+    text-size-adjust: 100% !important;
+  }
+
+  /* Increase base font size for mobile readability.
+     Let very long words/URLs wrap instead of widening the page. */
   body {
     font-size: 100% !important;
+    overflow-wrap: break-word !important;
   }
 
   #content {
@@ -131,34 +139,35 @@
     min-width: 80px !important;
   }
 
-  /* Handle table overflow with horizontal scroll for mentees table */
-  /* Technique: Make table block-level but preserve table structure for thead/tbody/tr */
+  /* Mentees table: fit the screen. Its three short columns wrap fine,
+     and a fixed minimum width made the whole page wider than the phone. */
   table.tg {
-    display: block !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch !important;
     width: 100% !important;
     max-width: 100% !important;
+    min-width: 0 !important;
+    table-layout: auto !important;
   }
 
-  table.tg thead,
-  table.tg tbody,
-  table.tg tr {
-    display: table !important;
-    width: 100% !important;
-    table-layout: fixed !important;
+  table.tg th,
+  table.tg td {
+    padding: 8px 6px !important;
   }
 
-  table.tg thead {
-    display: table-header-group !important;
+  /* Give names enough room that most stay on one line */
+  table.tg th:first-child,
+  table.tg td:first-child {
+    width: 38% !important;
   }
 
-  table.tg tbody {
-    display: table-row-group !important;
+  /* Keep the Year column on one line */
+  table.tg th:nth-child(2),
+  table.tg td:nth-child(2) {
+    white-space: nowrap !important;
   }
 
-  table.tg {
-    min-width: 600px !important;
+  /* Indent bulleted lists so bullets aren't flush against the screen edge */
+  #content > ul {
+    padding-left: 1.2em !important;
   }
 
   /* Adjust spacing for mobile */
@@ -214,12 +223,6 @@
 
   h3 {
     font-size: 1.2em !important;
-  }
-
-  /* Make table scroll container more obvious */
-  table.tg {
-    border: 1px solid #ddd !important;
-    border-radius: 4px !important;
   }
 
   /* Make highlight images even smaller on very small screens */
